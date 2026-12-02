@@ -101,10 +101,10 @@ if (promptCloud && canNudgePrompts) {
 }
 
 const appScreens = [
-  ['app-gallery/site-welcome.webp', 'Welcome', 'CheQBuy app welcome screen with supplier, payment and delivery features'],
-  ['app-gallery/site-home.webp', 'Home', 'CheQBuy app home screen with product search and quick actions'],
-  ['app-gallery/site-shop.webp', 'Shop', 'CheQBuy app shop screen with verified sellers and product prices'],
-  ['app-gallery/site-shipping.webp', 'Shipping options', 'CheQBuy app air, sea and express shipping options']
+  ['profile.jpeg', 'Profile', 'CheQBuy app account screen with shipping, tracking, rates and sign-in options'],
+  ['shop.jpeg', 'Shop', 'CheQBuy app shop screen with categories and special offers'],
+  ['home.jpeg', 'Home', 'CheQBuy app home screen with featured products and trade services'],
+  ['offers.jpeg', 'Offers', 'CheQBuy app special offers screen with discounted products']
 ];
 
 const carouselRegion = document.querySelector('#appCarousel');
