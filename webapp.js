@@ -20,7 +20,7 @@ const PRODUCTS = [
 ];
 
 const STORAGE = { cart: 'cheqbuy-store-cart', wishlist: 'cheqbuy-store-wishlist' };
-const signInUrl = 'https://chiche.savannahsystems.uk/login?redirect=/orders';
+const signInUrl = 'https://admin.cheqbuy.com/login?redirect=/orders';
 const productGrid = document.querySelector('#productGrid');
 const wishlistGrid = document.querySelector('#wishlistGrid');
 const cartList = document.querySelector('#cartList');
