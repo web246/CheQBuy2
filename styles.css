@@ -293,6 +293,9 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--teal-light); ou
 .contact-actions p { margin: 0 0 21px; color: rgba(255,255,255,.82); font-size: 14px; }
 .contact-download-title { margin: 0 0 10px; color: #fff; font: 700 12px/1.4 var(--display); letter-spacing: .08em; text-transform: uppercase; }
 .contact-webapp { min-height: 46px; margin-top: 18px; }
+.contact-address { display: grid; gap: 4px; margin-top: 16px; padding: 13px 16px; border: 1px solid rgba(255,255,255,.2); border-left: 3px solid #F78604; border-radius: 8px; background: rgba(255,255,255,.08); font-style: normal; }
+.contact-address-label { color: #F78604; font-size: 9px; font-weight: 700; letter-spacing: .14em; }
+.contact-address strong { color: #fff; font-size: 15px; line-height: 1.4; }
 .contact-email { display: block; width: fit-content; margin-top: 16px; color: rgba(255,255,255,.85); font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 .site-footer { color: rgba(255,255,255,.68); background: var(--brand-navy); }
