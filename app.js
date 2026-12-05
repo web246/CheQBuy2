@@ -8,6 +8,7 @@ const revealGroups = [
   '.journey-intro > *, .prompt-cloud, .journey-cta',
   '.journey-step',
   '.section-heading > *, .service-card',
+  '.supplier-heading > *, .supplier-fee, .supplier-stage, .supplier-application, .supplier-tracking',
   '.app-copy > *:not(.visually-hidden), .app-carousel',
   '.questions-heading > *, .faq-item',
   '.contact-inner > *',
@@ -101,10 +102,8 @@ if (promptCloud && canNudgePrompts) {
 }
 
 const appScreens = [
-  ['profile.jpeg', 'Profile', 'CheQBuy app account screen with shipping, tracking, rates and sign-in options'],
-  ['shop.jpeg', 'Shop', 'CheQBuy app shop screen with categories and special offers'],
-  ['home.jpeg', 'Home', 'CheQBuy app home screen with featured products and trade services'],
-  ['offers.jpeg', 'Offers', 'CheQBuy app special offers screen with discounted products']
+  ['products.jpeg', 'Products', 'CheQBuy app shop screen showing a catalogue of products'],
+  ['product.jpeg', 'Product details', 'CheQBuy app product details screen for a single product']
 ];
 
 const carouselRegion = document.querySelector('#appCarousel');
@@ -255,4 +254,147 @@ siteNav.addEventListener('click', event => {
     menuToggle.setAttribute('aria-label', 'Open navigation');
     siteNav.classList.remove('is-open');
   }
+});
+
+const supplierApplicationForm = document.querySelector('#supplierApplicationForm');
+const supplierWizard = document.querySelector('#supplierWizard');
+const supplierPanels = [...supplierApplicationForm.querySelectorAll('[data-supplier-step]')];
+const supplierProgress = [...supplierWizard.querySelectorAll('[data-supplier-progress]')];
+const supplierStepNumber = document.querySelector('#supplierStepNumber');
+let currentSupplierStep = 1;
+
+function updateSupplierReview() {
+  const reviewFields = [
+    ['businessName', '#supplierReviewBusiness'],
+    ['contactName', '#supplierReviewContact'],
+    ['email', '#supplierReviewEmail'],
+    ['phone', '#supplierReviewPhone'],
+    ['products', '#supplierReviewProducts']
+  ];
+  reviewFields.forEach(([name, selector]) => {
+    const field = supplierApplicationForm.elements.namedItem(name);
+    document.querySelector(selector).textContent = field.value.trim() || '—';
+  });
+
+  [
+    ['#supplierRegistrationFiles', '#supplierReviewRegistration'],
+    ['#supplierSupportingFiles', '#supplierReviewSupporting']
+  ].forEach(([inputSelector, listSelector]) => {
+    const input = document.querySelector(inputSelector);
+    const list = document.querySelector(listSelector);
+    list.replaceChildren();
+    [...input.files].forEach(file => {
+      const item = document.createElement('li');
+      item.textContent = `${file.name} · ${formatFileSize(file.size)}`;
+      list.append(item);
+    });
+  });
+}
+
+function showSupplierStep(step) {
+  currentSupplierStep = step;
+  supplierPanels.forEach(panel => {
+    panel.hidden = Number(panel.dataset.supplierStep) !== step;
+  });
+  supplierProgress.forEach(progressStep => {
+    const stepNumber = Number(progressStep.dataset.supplierProgress);
+    progressStep.classList.toggle('is-complete', stepNumber < step);
+    if (stepNumber === step) {
+      progressStep.setAttribute('aria-current', 'step');
+    } else {
+      progressStep.removeAttribute('aria-current');
+    }
+  });
+  supplierStepNumber.textContent = String(step).padStart(2, '0');
+  supplierWizard.scrollIntoView({ block: 'start' });
+  supplierPanels.find(panel => Number(panel.dataset.supplierStep) === step)
+    .querySelector('h4').focus({ preventScroll: true });
+}
+
+supplierApplicationForm.querySelectorAll('[data-supplier-next]').forEach(button => {
+  button.addEventListener('click', () => {
+    const panel = button.closest('.supplier-panel');
+    const invalidField = panel.querySelector(':invalid');
+    if (invalidField) {
+      invalidField.reportValidity();
+      return;
+    }
+    if (currentSupplierStep === 2) updateSupplierReview();
+    showSupplierStep(currentSupplierStep + 1);
+  });
+});
+
+supplierApplicationForm.querySelectorAll('[data-supplier-back]').forEach(button => {
+  button.addEventListener('click', () => showSupplierStep(currentSupplierStep - 1));
+});
+
+supplierApplicationForm.addEventListener('submit', event => {
+  event.preventDefault();
+  if (currentSupplierStep === 3) showSupplierStep(4);
+});
+
+const supplierUploadFields = [
+  [document.querySelector('#supplierRegistrationFiles'), document.querySelector('#supplierRegistrationList')],
+  [document.querySelector('#supplierSupportingFiles'), document.querySelector('#supplierSupportingList')]
+];
+
+function formatFileSize(bytes) {
+  const units = ['B', 'KB', 'MB', 'GB'];
+  let size = bytes;
+  let unitIndex = 0;
+  while (size >= 1024 && unitIndex < units.length - 1) {
+    size /= 1024;
+    unitIndex += 1;
+  }
+  return `${size.toFixed(unitIndex ? 1 : 0)} ${units[unitIndex]}`;
+}
+
+supplierUploadFields.forEach(([input, list]) => {
+  const zone = input.closest('.supplier-upload-zone');
+  const error = input.closest('.supplier-upload-field').querySelector('.supplier-upload-error');
+
+  function updateFiles(files) {
+    const acceptedFiles = files.filter(file => /\.(pdf|jpe?g|png)$/i.test(file.name));
+    const rejectedCount = files.length - acceptedFiles.length;
+    const transfer = new DataTransfer();
+    acceptedFiles.forEach(file => transfer.items.add(file));
+    input.files = transfer.files;
+    error.textContent = rejectedCount
+      ? 'Some files were not added. Choose PDF, JPG or PNG files.'
+      : '';
+    error.hidden = !rejectedCount;
+    list.replaceChildren();
+
+    [...input.files].forEach((file, index) => {
+      const item = document.createElement('li');
+      const fileName = document.createElement('span');
+      fileName.className = 'supplier-upload-file-name';
+      fileName.textContent = file.name;
+      const fileSize = document.createElement('span');
+      fileSize.className = 'supplier-upload-file-size';
+      fileSize.textContent = formatFileSize(file.size);
+      const removeButton = document.createElement('button');
+      removeButton.className = 'supplier-upload-remove';
+      removeButton.type = 'button';
+      removeButton.setAttribute('aria-label', `Remove ${file.name}`);
+      removeButton.textContent = '×';
+      removeButton.addEventListener('click', () => {
+        updateFiles([...input.files].filter((_, fileIndex) => fileIndex !== index));
+      });
+      item.append(fileName, fileSize, removeButton);
+      list.append(item);
+    });
+  }
+
+  input.addEventListener('change', () => updateFiles([...input.files]));
+  zone.addEventListener('dragover', event => {
+    event.preventDefault();
+    zone.classList.add('is-dragging');
+  });
+  zone.addEventListener('dragleave', () => zone.classList.remove('is-dragging'));
+  zone.addEventListener('drop', event => {
+    event.preventDefault();
+    zone.classList.remove('is-dragging');
+    updateFiles([...input.files, ...event.dataTransfer.files]);
+  });
 });
