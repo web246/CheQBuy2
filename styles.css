@@ -301,6 +301,17 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--teal-light); ou
 .contact-email { display: block; width: fit-content; margin-top: 16px; color: rgba(255,255,255,.85); font-size: 12px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 .site-footer { color: rgba(255,255,255,.68); background: var(--brand-navy); }
+.footer-quick-access { padding: 34px 0; border-top: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12); }
+.quick-access-inner { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: 34px; }
+.quick-access-kicker { margin: 0 0 8px; color: #F78604; font-size: 10px; font-weight: 700; letter-spacing: .15em; }
+.quick-access-copy h2 { margin: 0; color: #fff; font: 700 clamp(20px, 2.4vw, 26px)/1.2 var(--display); letter-spacing: -.03em; }
+.quick-access-copy > p:last-child { max-width: 330px; margin: 10px 0 0; color: rgba(255,255,255,.68); font-size: 12px; line-height: 1.6; }
+.quick-access-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.quick-access-link { min-width: 0; min-height: 78px; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 11px 14px; border: 1px solid rgba(255,255,255,.14); border-left: 3px solid #F78604; border-radius: 8px; background: rgba(255,255,255,.045); transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+.quick-access-link:hover { transform: translateY(-2px); border-color: rgba(247,134,4,.65); background: rgba(255,255,255,.09); }
+.quick-access-link-label { color: rgba(255,255,255,.52); font-size: 9px; font-weight: 700; letter-spacing: .12em; }
+.quick-access-link strong { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: #fff; font-size: 13px; line-height: 1.35; }
+.quick-access-link strong span { color: #F78604; font-size: 16px; }
 .footer-bottom { min-height: 82px; display: flex; justify-content: space-between; align-items: center; gap: 22px; }
 .footer-attribution { margin: 0; color: rgba(255,255,255,.82); font-size: 12px; }
 .footer-attribution strong { color: #fff; font-weight: 700; }
@@ -384,6 +395,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--teal-light); ou
   .service-card:last-child { grid-column: 1 / -1; }
   .supplier-stages { grid-template-columns: 1fr; }
   .app-grid { grid-template-columns: .9fr 1.1fr; gap: 5%; }
+  .quick-access-inner { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .quick-access-copy > p:last-child { max-width: 500px; }
   .footer-bottom { align-items: flex-start; flex-direction: column; gap: 14px; padding-block: 22px; }
   .footer-column { justify-content: flex-start; }
 }
