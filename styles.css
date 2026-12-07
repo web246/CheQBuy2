@@ -32,7 +32,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--teal-light); ou
 .site-header.is-scrolled { color: var(--ink); background: rgba(255,250,243,.94); border-color: var(--line); }
 .header-inner { min-height: 80px; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
 .brand { display: inline-flex; align-items: center; flex: none; }
-.brand img { width: 116px; height: 69px; object-fit: contain; }
+.brand img { width: 116px; height: 69px; object-fit: contain; filter: brightness(0) invert(1); transition: filter .35s ease; }
+.site-header.is-scrolled .brand img { filter: none; }
 .site-nav { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 28px); }
 .site-nav > a:not(.button) { color: rgba(255,255,255,.85); font-size: 13px; font-weight: 600; transition: color .2s ease; }
 .site-nav > a:not(.button):hover { color: #fff; }
