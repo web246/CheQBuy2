@@ -238,6 +238,31 @@ reducedMotion.addEventListener('change', syncAutoAdvance);
 showScreen(0, { animate: false });
 syncAutoAdvance();
 
+const whatsappChatButton = document.querySelector('#whatsappChatButton');
+const whatsappChatPanel = document.querySelector('#whatsappChatPanel');
+const whatsappChatClose = document.querySelector('#whatsappChatClose');
+
+function setWhatsAppChat(open) {
+  whatsappChatPanel.hidden = !open;
+  whatsappChatButton.setAttribute('aria-expanded', String(open));
+  whatsappChatButton.setAttribute('aria-label', open ? 'Close WhatsApp chat' : 'Open WhatsApp chat');
+  if (open) whatsappChatClose.focus();
+}
+
+whatsappChatButton.addEventListener('click', () => {
+  setWhatsAppChat(whatsappChatPanel.hidden);
+});
+whatsappChatClose.addEventListener('click', () => {
+  setWhatsAppChat(false);
+  whatsappChatButton.focus();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !whatsappChatPanel.hidden) {
+    setWhatsAppChat(false);
+    whatsappChatButton.focus();
+  }
+});
+
 const menuToggle = document.querySelector('#menuToggle');
 const siteNav = document.querySelector('#siteNav');
 

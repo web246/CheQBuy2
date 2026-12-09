@@ -39,7 +39,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=41">
+  <link rel="stylesheet" href="styles.css?v=42">
 
   <script type="application/ld+json">
   {
@@ -168,7 +168,7 @@
         <a href="#suppliers">For suppliers</a>
         <a href="#cheqbuy-app">App preview</a>
         <a href="#questions">Questions</a>
-        <a class="button button-small button-solid nav-cta" href="https://app.cheqbuy.com" data-app-download>Download our app <span aria-hidden="true">↓</span></a>
+        <a class="button button-small button-solid nav-cta" href="https://app.cheqbuy.com" data-app-download>Shop Now <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -181,7 +181,6 @@
           <h1>From the factory<br>to your pin.</h1>
           <p class="hero-intro">Shop verified suppliers, see the origin and delivery options before you pay, and follow your order all the way to your door.</p>
           <div class="hero-actions">
-            <a class="button button-solid hero-web-button" href="https://app.cheqbuy.com" target="_blank" rel="noopener noreferrer"><img src="img/cheqbuy-mark.png" alt="" width="36" height="24">Shop on the web <span aria-hidden="true">↗</span></a>
             <div class="hero-store-links">
               <div class="hero-download">
                 <a class="store-badge" href="https://play.google.com/store/search?q=CheQBuy%20African%20Trade&amp;c=apps" target="_blank" rel="noopener noreferrer" aria-label="Download CheQBuy on Google Play">
@@ -228,7 +227,6 @@
           <span role="listitem">“I need help with import paperwork”</span>
           <span role="listitem">“Where do I start?”</span>
         </div>
-        <a class="button button-light journey-cta" href="https://wa.me/254187043935" target="_blank" rel="noopener noreferrer">Start a conversation <span aria-hidden="true">↗</span></a>
         <div class="journey-grid">
           <article class="journey-step"><span class="journey-index">01</span><div><h3>Tell us what you need</h3><p>Share the product, supplier or shipping support you’re looking for.</p></div></article>
           <article class="journey-step"><span class="journey-index">02</span><div><h3>Get a clear next step</h3><p>We’ll talk through relevant options, route details and what information is needed.</p></div></article>
@@ -524,7 +522,32 @@
       <span class="footer-copyright">© 2026 CheQBuy African Trade</span>
     </div>
   </footer>
-  <script src="app.js?v=14"></script>
+  <div class="whatsapp-chat" id="whatsappChat">
+    <section class="whatsapp-chat-panel" id="whatsappChatPanel" aria-label="WhatsApp chat" hidden>
+      <header class="whatsapp-chat-header">
+        <div>
+          <span class="whatsapp-chat-status" aria-hidden="true"></span>
+          <strong>CheQBuy Support</strong>
+          <small>Typically replies quickly</small>
+        </div>
+        <button class="whatsapp-chat-close" id="whatsappChatClose" type="button" aria-label="Close WhatsApp chat">×</button>
+      </header>
+      <div class="whatsapp-chat-body">
+        <p>Hello! 👋 How can we help with your trade, supplier or delivery enquiry?</p>
+        <a class="whatsapp-chat-link" href="https://wa.me/254187043935?text=Hello%20CheQBuy%2C%20I%20need%20help%20with" target="_blank" rel="noopener noreferrer">
+          Continue on WhatsApp
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+    <button class="whatsapp-chat-button" id="whatsappChatButton" type="button" aria-label="Open WhatsApp chat" aria-expanded="false" aria-controls="whatsappChatPanel">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16.04 3A12.83 12.83 0 0 0 5.1 22.28L3.5 28.1l5.98-1.57A12.98 12.98 0 1 0 16.04 3Zm7.62 18.2c-.32.9-1.86 1.72-2.57 1.83-.66.1-1.5.15-2.42-.15-.56-.18-1.28-.42-2.2-.82-3.87-1.67-6.39-5.57-6.58-5.83-.19-.26-1.57-2.09-1.57-3.98 0-1.89 1-2.82 1.35-3.21.36-.38.78-.48 1.04-.48h.75c.24.01.57-.09.89.68.32.77 1.1 2.68 1.2 2.87.1.19.16.42.03.68-.13.26-.19.42-.38.65-.19.23-.4.51-.57.68-.19.19-.39.4-.17.79.22.39.97 1.6 2.08 2.59 1.43 1.28 2.64 1.68 3.02 1.87.38.19.61.16.84-.1.23-.26.97-1.13 1.23-1.52.26-.39.52-.32.87-.19.36.13 2.27 1.07 2.66 1.26.39.19.65.29.74.45.1.16.1.94-.22 1.84Z"/>
+      </svg>
+      <span>Chat with us</span>
+    </button>
+  </div>
+  <script src="app.js?v=15"></script>
   <script src="app-download.js?v=2"></script>
 </body>
 </html>
