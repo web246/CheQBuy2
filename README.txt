@@ -11,6 +11,7 @@ Supplier onboarding is currently a frontend-only four-step wizard. Business deta
 selected documents stay in the browser; applications are not submitted or saved, and the
 status screen is a preview until backend integration is complete.
 
-Mobile "Download our app" links route Apple devices to the App Store and Android devices to
-Google Play. Desktop visitors go directly to https://app.cheqbuy.com. Store buttons use
-search pages until direct listing links are available.
+Mobile "Download our app" links route Apple devices to the web app and Android devices to
+Google Play.
+The App Store download badge shows "Coming soon" and links to https://app.cheqbuy.com.
+Google Play links use its search page until a direct listing link is available.

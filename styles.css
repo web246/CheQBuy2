@@ -252,6 +252,35 @@ button:focus-visible, a:focus-visible { outline: 3px solid var(--teal-light); ou
 .store-badge:hover { transform: translateY(-2px); opacity: .88; }
 .store-badge img { display: block; width: 100%; height: 100%; object-fit: fill; }
 .store-badge:not(.app-store-badge) img { width: 115%; height: 150%; max-width: none; }
+.app-store-coming-soon {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 13px 23px 12px;
+  align-content: center;
+  justify-content: start;
+  padding: 5px 16px;
+  border: 1px solid rgba(255, 255, 255, .68);
+  background: #000;
+  color: #fff;
+  text-align: left;
+}
+.app-store-coming-soon .app-store-line {
+  font-size: 9px;
+  line-height: 1;
+}
+.app-store-coming-soon .app-store-name {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+}
+.app-store-coming-soon .app-store-status {
+  color: #f1c75b;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
 .app-carousel { min-width: 0; outline: none; }
 .app-carousel:focus-visible { outline: 2px solid var(--teal-light); outline-offset: 8px; }
 .carousel-stage { min-height: 610px; display: grid; place-items: center; }
